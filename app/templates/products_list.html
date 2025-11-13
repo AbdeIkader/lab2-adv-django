@@ -1,0 +1,9 @@
+{% load cache %}
+
+<h2>Products</h2>
+
+{% cache 120 product_list_fragment %}
+    {% for product in products %}
+        <p>{{ product.name }} - {{ product.price }} EGP</p>
+    {% endfor %}
+{% endcache %}

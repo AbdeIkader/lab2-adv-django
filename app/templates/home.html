@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Caching Demo</title>
+</head>
+<body>
+
+<h1>Django Redis Cache Demo</h1>
+
+{% if data %}
+<h2>Manual Data Cache</h2>
+<p>{{ data }}</p>
+{% endif %}
+
+{% if view_time %}
+<h2>View Cache</h2>
+<p>Timestamp: {{ view_time }}</p>
+{% endif %}
+
+{% if products %}
+<h2>SQL Query Cache</h2>
+{% for p in products %}
+    <p>{{ p.name }} - {{ p.price }}</p>
+{% endfor %}
+{% endif %}
+
+{% if template_time %}
+<h2>Template Fragment Cache</h2>
+
+{% load cache %}
+{% cache 15 frag_cache %}
+    <p>Fragment Time: {{ template_time }}</p>
+{% endcache %}
+
+{% endif %}
+
+</body>
+</html>
